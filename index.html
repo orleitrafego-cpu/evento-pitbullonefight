@@ -20,11 +20,29 @@
             background-size: 32px 32px;
         }
 
+        /* Ocultar barra de rolagem nos carrosséis */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
         /* Custom scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #000; }
         ::-webkit-scrollbar-thumb { background: #eab308; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #ca8a04; }
+
+        /* Animação sutil de pulso/energia no emblema VS */
+        @keyframes vsGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(234, 179, 8, 0.45); }
+            50% { transform: scale(1.08); box-shadow: 0 0 32px rgba(234, 179, 8, 0.85); }
+        }
+        .vs-badge-animate {
+            animation: vsGlow 2.4s infinite ease-in-out;
+        }
+
+        /* Tratamento visual de pôster oficial sem alterar feições do rosto */
+        .fighter-photo-filter {
+            filter: contrast(1.06) saturate(1.04);
+        }
     </style>
 </head>
 <body class="bg-black text-gray-100 antialiased selection:bg-yellow-500 selection:text-black">
@@ -48,6 +66,7 @@
             
             <!-- Links Center -->
             <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-xs lg:text-sm font-bold tracking-widest text-gray-300 uppercase">
+                <a href="#card-principal" class="hover:text-yellow-500 transition">Lutas</a>
                 <a href="#diferenciais" class="hover:text-yellow-500 transition">Estrutura</a>
                 <a href="#depoimentos" class="hover:text-yellow-500 transition">Depoimentos</a>
                 <a href="#faq" class="hover:text-yellow-500 transition">Dúvidas</a>
@@ -111,6 +130,134 @@
 
             <!-- Efeito Blur & Soft Fade de Transição para a próxima seção -->
             <div class="absolute bottom-0 left-0 right-0 h-16 sm:h-28 bg-gradient-to-b from-transparent via-zinc-950/70 to-zinc-950 backdrop-blur-[2px] pointer-events-none"></div>
+        </section>
+
+        <!-- 2. Carrossel Interativo das 2 Lutas Principais com Fotos Oficiais -->
+        <section id="card-principal" class="relative py-12 sm:py-20 bg-zinc-950 border-b border-zinc-900 bg-grid-pattern">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+                    <span class="inline-flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 text-yellow-500 font-bold uppercase tracking-widest text-xs px-4 py-1.5 rounded-full">
+                        🔥 Combates Confirmados
+                    </span>
+                    <p class="text-gray-400 mt-3 text-sm sm:text-base">Deslize para o lado e confira os dois grandes confrontos confirmados para esta edição histórica.</p>
+                </div>
+
+                <!-- Container do Carrossel -->
+                <div class="relative">
+                    <!-- Slider Horizontal -->
+                    <div id="fights-slider" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 pt-2 px-1 no-scrollbar">
+                        
+                        <!-- Slide 1: Luta Principal Profissional -->
+                        <div class="snap-center shrink-0 w-full relative bg-gradient-to-b from-zinc-900 via-zinc-900 to-black border-2 border-yellow-500/80 rounded-2xl p-6 sm:p-10 shadow-2xl shadow-yellow-500/15 overflow-hidden group transition-all duration-500 hover:-translate-y-1 hover:border-yellow-400">
+                            <div class="absolute top-0 right-0 bg-yellow-500 text-black font-black text-[10px] sm:text-xs uppercase px-4 py-1.5 rounded-bl-xl tracking-widest z-20">
+                                Main Event • Profissional
+                            </div>
+
+                            <div class="pt-4 sm:pt-2 text-center">
+                                <span class="text-xs font-bold uppercase tracking-widest text-yellow-500 block mb-6">Luta Principal Profissional</span>
+                                
+                                <div class="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 sm:gap-4 py-2">
+                                    <!-- Lutador 1: Gustavo Carrasco -->
+                                    <div class="flex-1 w-full max-w-[240px] mx-auto text-center transform transition duration-500 group-hover:scale-[1.03]">
+                                        <div class="relative w-36 h-44 sm:w-44 sm:h-52 mx-auto rounded-2xl overflow-hidden bg-zinc-950 border-2 border-yellow-500/70 shadow-[0_0_25px_rgba(234,179,8,0.2)] mb-4">
+                                            <img id="img-gustavo" src="https://lh3.googleusercontent.com/d/1gMnZmY8nK1vDfFswUA8yBqfL3avm72MA=s800" onerror="this.onerror=null; this.src='https://placehold.co/400x500/18181b/eab308?text=GUSTAVO+CARRASCO';" alt="Gustavo Carrasco" class="w-full h-full object-cover object-[50%_15%] fighter-photo-filter">
+                                            <!-- Vinheta e fusão suave na base do card -->
+                                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent pointer-events-none"></div>
+                                            <div class="absolute inset-0 ring-1 ring-inset ring-yellow-500/30 rounded-2xl pointer-events-none"></div>
+                                        </div>
+                                        <h3 class="font-display text-3xl sm:text-5xl uppercase text-white tracking-wide leading-none min-h-[2.25rem] sm:min-h-[6rem] flex items-start justify-center">GUSTAVO<br>CARRASCO</h3>
+                                    </div>
+
+                                    <!-- Emblema VS Padronizado -->
+                                    <div class="shrink-0 my-1 sm:mt-20 z-10">
+                                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-yellow-500 border-2 border-yellow-300 text-black font-display text-2xl sm:text-3xl font-black flex items-center justify-center vs-badge-animate transition-transform duration-500 group-hover:rotate-12">
+                                            VS
+                                        </div>
+                                    </div>
+
+                                    <!-- Lutador 2: Rodrigo Miag -->
+                                    <div class="flex-1 w-full max-w-[240px] mx-auto text-center transform transition duration-500 group-hover:scale-[1.03]">
+                                        <div class="relative w-36 h-44 sm:w-44 sm:h-52 mx-auto rounded-2xl overflow-hidden bg-zinc-950 border-2 border-yellow-500/70 shadow-[0_0_25px_rgba(234,179,8,0.2)] mb-4">
+                                            <img id="img-rodrigo" src="https://lh3.googleusercontent.com/d/1Ra_HbyGeN6vgtYN7TGOej8DATxbyOetf=s800" onerror="this.onerror=null; this.src='https://placehold.co/400x500/18181b/eab308?text=RODRIGO+MIAG';" alt="Rodrigo Miag" class="w-full h-full object-cover object-[50%_15%] scale-[1.08] fighter-photo-filter">
+                                            <!-- Vinheta e fusão suave na base do card -->
+                                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent pointer-events-none"></div>
+                                            <div class="absolute inset-0 ring-1 ring-inset ring-yellow-500/30 rounded-2xl pointer-events-none"></div>
+                                        </div>
+                                        <h3 class="font-display text-3xl sm:text-5xl uppercase text-white tracking-wide leading-none min-h-[2.25rem] sm:min-h-[6rem] flex items-start justify-center">RODRIGO<br>MIAG</h3>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-center gap-2 text-xs text-gray-400 uppercase tracking-wider font-semibold">
+                                    <i data-lucide="flame" class="w-4 h-4 text-yellow-500"></i>
+                                    <span>Disputa de Alto Nível • Regras Profissionais</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: Luta Principal Amadora -->
+                        <div class="snap-center shrink-0 w-full relative bg-gradient-to-b from-zinc-900 via-zinc-900 to-black border-2 border-yellow-500/80 rounded-2xl p-6 sm:p-10 shadow-2xl shadow-yellow-500/15 overflow-hidden group transition-all duration-500 hover:-translate-y-1 hover:border-yellow-400">
+                            <div class="absolute top-0 right-0 bg-yellow-500 text-black font-black text-[10px] sm:text-xs uppercase px-4 py-1.5 rounded-bl-xl tracking-widest z-20">
+                                Co-Main Event • Amador
+                            </div>
+
+                            <div class="pt-4 sm:pt-2 text-center">
+                                <span class="text-xs font-bold uppercase tracking-widest text-yellow-500 block mb-6">Luta Principal Amadora</span>
+                                
+                                <div class="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 sm:gap-4 py-2">
+                                    <!-- Lutador 1: Raycon -->
+                                    <div class="flex-1 w-full max-w-[240px] mx-auto text-center transform transition duration-500 group-hover:scale-[1.03]">
+                                        <div class="relative w-36 h-44 sm:w-44 sm:h-52 mx-auto rounded-2xl overflow-hidden bg-zinc-950 border-2 border-yellow-500/70 shadow-[0_0_25px_rgba(234,179,8,0.2)] mb-4">
+                                            <img id="img-raycon" src="https://lh3.googleusercontent.com/d/1Dlk7lvptKVSr46sMgvff3Et5WfBLSM9x=s800" onerror="this.onerror=null; this.src='https://placehold.co/400x500/18181b/eab308?text=RAYCON';" alt="Raycon" class="w-full h-full object-cover object-[50%_2%] scale-[1.12] fighter-photo-filter">
+                                            <!-- Vinheta e fusão suave na base do card -->
+                                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent pointer-events-none"></div>
+                                            <div class="absolute inset-0 ring-1 ring-inset ring-yellow-500/30 rounded-2xl pointer-events-none"></div>
+                                        </div>
+                                        <h3 class="font-display text-3xl sm:text-5xl uppercase text-white tracking-wide leading-none min-h-[2.25rem] sm:min-h-[6rem] flex items-start justify-center">RAYCON</h3>
+                                    </div>
+
+                                    <!-- Emblema VS Padronizado (Idêntico ao Slide 1) -->
+                                    <div class="shrink-0 my-1 sm:mt-20 z-10">
+                                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-yellow-500 border-2 border-yellow-300 text-black font-display text-2xl sm:text-3xl font-black flex items-center justify-center vs-badge-animate transition-transform duration-500 group-hover:rotate-12">
+                                            VS
+                                        </div>
+                                    </div>
+
+                                    <!-- Lutador 2: Italo Tenente -->
+                                    <div class="flex-1 w-full max-w-[240px] mx-auto text-center transform transition duration-500 group-hover:scale-[1.03]">
+                                        <div class="relative w-36 h-44 sm:w-44 sm:h-52 mx-auto rounded-2xl overflow-hidden bg-zinc-950 border-2 border-yellow-500/70 shadow-[0_0_25px_rgba(234,179,8,0.2)] mb-4">
+                                            <img id="img-italo" src="https://lh3.googleusercontent.com/d/1speLGdXc5azrVqFk5SwXT0BZqtUw8-Gm=s800" onerror="this.onerror=null; this.src='https://placehold.co/400x500/18181b/eab308?text=ITALO+TENENTE';" alt="Italo Tenente" class="w-full h-full object-cover object-[50%_15%] fighter-photo-filter">
+                                            <!-- Vinheta e fusão suave na base do card -->
+                                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent pointer-events-none"></div>
+                                            <div class="absolute inset-0 ring-1 ring-inset ring-yellow-500/30 rounded-2xl pointer-events-none"></div>
+                                        </div>
+                                        <h3 class="font-display text-3xl sm:text-5xl uppercase text-white tracking-wide leading-none min-h-[2.25rem] sm:min-h-[6rem] flex items-start justify-center">ITALO<br>TENENTE</h3>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-center gap-2 text-xs text-gray-400 uppercase tracking-wider font-semibold">
+                                    <i data-lucide="zap" class="w-4 h-4 text-yellow-500"></i>
+                                    <span>Confronto Destaque • Categoria Amadora</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Setas de Navegação Lateral -->
+                    <button type="button" onclick="scrollFights(-1)" aria-label="Luta Anterior" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-6 bg-zinc-900/95 border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500 hover:text-black w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-2xl transition transform hover:scale-110 z-20">
+                        <i data-lucide="chevron-left" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </button>
+                    <button type="button" onclick="scrollFights(1)" aria-label="Próxima Luta" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-6 bg-zinc-900/95 border border-yellow-500/50 text-yellow-500 hover:bg-yellow-500 hover:text-black w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-2xl transition transform hover:scale-110 z-20">
+                        <i data-lucide="chevron-right" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </button>
+
+                    <!-- Indicadores (Dots) das Lutas -->
+                    <div class="flex items-center justify-center gap-2.5 mt-4">
+                        <button type="button" onclick="goToFight(0)" id="fight-dot-0" aria-label="Luta Profissional" class="w-8 h-3 rounded-full bg-yellow-500 transition-all duration-300"></button>
+                        <button type="button" onclick="goToFight(1)" id="fight-dot-1" aria-label="Luta Amadora" class="w-3 h-3 rounded-full bg-zinc-700 hover:bg-yellow-500/60 transition-all duration-300"></button>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- 4. 5 Pilares de Diferenciais -->
@@ -622,6 +769,84 @@
         // Init Icons
         lucide.createIcons();
 
+        // Carregamento direto das fotos dos lutadores (cole os IDs individuais do Google Drive abaixo)
+        const FIGHTER_FILE_IDS = {
+            gustavo: "1gMnZmY8nK1vDfFswUA8yBqfL3avm72MA", // Foto oficial Gustavo Carrasco
+            rodrigo: "1Ra_HbyGeN6vgtYN7TGOej8DATxbyOetf", // Foto oficial Rodrigo Miag
+            raycon: "1Dlk7lvptKVSr46sMgvff3Et5WfBLSM9x",  // Foto oficial Raycon
+            italo: "1speLGdXc5azrVqFk5SwXT0BZqtUw8-Gm"    // Foto oficial Italo Tenente
+        };
+
+        function applyFighterPhotos() {
+            const mapping = {
+                "img-gustavo": FIGHTER_FILE_IDS.gustavo,
+                "img-rodrigo": FIGHTER_FILE_IDS.rodrigo,
+                "img-raycon": FIGHTER_FILE_IDS.raycon,
+                "img-italo": FIGHTER_FILE_IDS.italo
+            };
+
+            Object.entries(mapping).forEach(([elementId, fileId]) => {
+                if (fileId && fileId.trim() !== "") {
+                    const imgEl = document.getElementById(elementId);
+                    if (imgEl) {
+                        imgEl.src = `https://lh3.googleusercontent.com/d/${fileId.trim()}=s800`;
+                    }
+                }
+            });
+        }
+        applyFighterPhotos();
+
+        // Carrossel das Lutas Principais
+        const fightsSlider = document.getElementById('fights-slider');
+        const totalFights = 2;
+
+        function updateFightDots() {
+            if (!fightsSlider) return;
+            const slideWidth = fightsSlider.clientWidth;
+            const currentIndex = slideWidth > 0 ? Math.round(fightsSlider.scrollLeft / slideWidth) : 0;
+
+            for (let i = 0; i < totalFights; i++) {
+                const dot = document.getElementById(`fight-dot-${i}`);
+                if (dot) {
+                    if (i === (currentIndex % totalFights)) {
+                        dot.className = "w-8 h-3 rounded-full bg-yellow-500 transition-all duration-300";
+                    } else {
+                        dot.className = "w-3 h-3 rounded-full bg-zinc-700 hover:bg-yellow-500/60 transition-all duration-300";
+                    }
+                }
+            }
+        }
+
+        if (fightsSlider) {
+            fightsSlider.addEventListener('scroll', updateFightDots);
+        }
+
+        function scrollFights(direction) {
+            if (!fightsSlider) return;
+            const slideWidth = fightsSlider.clientWidth;
+            const maxScrollLeft = fightsSlider.scrollWidth - slideWidth;
+
+            if (direction === 1) {
+                if (fightsSlider.scrollLeft >= maxScrollLeft - 10) {
+                    fightsSlider.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    fightsSlider.scrollBy({ left: slideWidth, behavior: 'smooth' });
+                }
+            } else if (direction === -1) {
+                if (fightsSlider.scrollLeft <= 10) {
+                    fightsSlider.scrollTo({ left: maxScrollLeft, behavior: 'smooth' });
+                } else {
+                    fightsSlider.scrollBy({ left: -slideWidth, behavior: 'smooth' });
+                }
+            }
+        }
+
+        function goToFight(index) {
+            if (!fightsSlider) return;
+            const slideWidth = fightsSlider.clientWidth;
+            fightsSlider.scrollTo({ left: index * slideWidth, behavior: 'smooth' });
+        }
+
         // FAQ Toggle Logic
         function toggleFaq(id) {
             const content = document.getElementById(`faq-content-${id}`);
@@ -632,7 +857,6 @@
 
             const isHidden = content.classList.contains('hidden');
 
-            // Fechar todas as outras abertas para manter a UI limpa
             for (let i = 1; i <= 4; i++) {
                 const itemContent = document.getElementById(`faq-content-${i}`);
                 const itemIcon = document.getElementById(`faq-icon-${i}`);
@@ -645,7 +869,6 @@
                 }
             }
 
-            // Alternar a clicada
             if (isHidden) {
                 content.classList.remove('hidden');
                 if (icon) icon.classList.add('rotate-180');
@@ -795,18 +1018,15 @@
                 }
             });
 
-            <!-- Extrai acompanhantes individuais para as colunas H, I, J, K -->
             const companion1 = companionInputs[0] ? companionInputs[0].value.trim() : '';
             const companion2 = companionInputs[1] ? companionInputs[1].value.trim() : '';
             const companion3 = companionInputs[2] ? companionInputs[2].value.trim() : '';
             const companion4 = companionInputs[3] ? companionInputs[3].value.trim() : '';
 
-            // URL da sua Web App do Google Sheets
             const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyQm3-fEtMm1GPwPJYg56akZ2mSvQ9jIitohchCJUKbkfvYtVItXT011O2dhPp24iYz/exec";
 
             showToast("Registrando e redirecionando para o WhatsApp...");
 
-            // Disparo automático em segundo plano para o Google Sheets
             if (GOOGLE_SHEETS_WEBAPP_URL) {
                 fetch(GOOGLE_SHEETS_WEBAPP_URL, {
                     method: 'POST',
